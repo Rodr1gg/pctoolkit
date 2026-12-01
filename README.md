@@ -7,7 +7,7 @@ Programa personal para servicio técnico de PC. Abre una ventana con botones par
 Abrí **PowerShell** y pegá:
 
 ```powershell
-irm https://raw.githubusercontent.com/rodr1gg/pctoolkit/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Rodr1gg/pctoolkit/main/pctoolkit/install.ps1 | iex
 ```
 
 La primera vez instala Python (si no lo tiene) y las dependencias; las siguientes abre rápido y siempre descarga la última versión del repo.
