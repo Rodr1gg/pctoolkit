@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Test de rendimiento",
+    "type": "powershell",
+    "admin": true,
+    "command": "winsat formal; Get-CimInstance Win32_WinSAT | Format-List *Score*"
+  },
+  {
+    "name": "Estado de discos",
+    "type": "powershell",
+    "admin": true,
+    "command": "Get-PhysicalDisk | Select FriendlyName,MediaType,HealthStatus,OperationalStatus,@{n='GB';e={[math]::Round($_.Size/1GB)}} | Format-Table -AutoSize; Get-Volume | Format-Table -AutoSize"
+  },
+  {
+    "name": "CTT WinUtil",
+    "type": "powershell",
+    "admin": true,
+    "command": "irm 'https://christitus.com/win' | iex"
+  },
+  {
+    "name": "Windows & Office",
+    "type": "powershell",
+    "admin": true,
+    "command": "irm https://get.activated.win | iex"
+  },
+  {
+  "name": "Apps esenciales",
+  "type": "installer"
+}
+
+]

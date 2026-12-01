@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pctoolkit"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = ["customtkinter>=5.2", "pillow"]
+
+[project.scripts]
+pctoolkit = "pctoolkit.app:main"
+
+[tool.setuptools]
+packages = ["pctoolkit"]
+
+[tool.setuptools.package-data]
+pctoolkit = ["tools.json", "apps.json", "assets/*"]
