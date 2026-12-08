@@ -1,15 +1,35 @@
 [
   {
+    "name": "Informe del equipo",
+    "category": "Diagnóstico",
+    "type": "report"
+  },
+  {
     "name": "Test de rendimiento",
+    "category": "Diagnóstico",
     "type": "powershell",
     "admin": true,
     "command": "winsat formal; Get-CimInstance Win32_WinSAT | Format-List *Score*"
   },
   {
     "name": "Estado de discos",
+    "category": "Diagnóstico",
     "type": "powershell",
     "admin": true,
     "command": "Get-PhysicalDisk | Select FriendlyName,MediaType,HealthStatus,OperationalStatus,@{n='GB';e={[math]::Round($_.Size/1GB)}} | Format-Table -AutoSize; Get-Volume | Format-Table -AutoSize"
+  },
+  {
+    "name": "Reparar Windows",
+    "category": "Reparación",
+    "type": "powershell",
+    "admin": true,
+    "command": "Write-Host '1/3 DISM: reparando imagen de Windows...' -ForegroundColor Cyan; DISM /Online /Cleanup-Image /RestoreHealth; Write-Host '2/3 SFC: verificando archivos del sistema...' -ForegroundColor Cyan; sfc /scannow; Write-Host '3/3 CHKDSK: escaneo de C: (solo lectura)...' -ForegroundColor Cyan; chkdsk C: /scan; Write-Host 'Proceso terminado. Conviene reiniciar el equipo.' -ForegroundColor Green"
+  },
+   {
+    "name": "Battery Report",
+    "type": "powershell",
+    "admin": true,
+    "command": "powercfg /batteryreport"
   },
   {
     "name": "CTT WinUtil",

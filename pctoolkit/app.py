@@ -7,6 +7,10 @@ import math
 import subprocess
 import webbrowser
 from importlib import resources
+import threading
+from pathlib import Path
+from tkinter import messagebox
+from pctoolkit.report import generate_report
 
 import customtkinter as ctk
 
@@ -139,6 +143,7 @@ class App(ctk.CTk):
         self.canvas.create_text(S(W / 2), S(104), text="",
                                 fill=ACCENT, font=sub_font)
 
+        self.buttons = []
         for i, t in enumerate(tools):
             btn = ctk.CTkButton(
                 self.canvas, text=t["name"], width=238, height=68,
@@ -150,6 +155,11 @@ class App(ctk.CTk):
             )
             self.canvas.create_window(S(24 + (i % 2) * 254), S(150 + (i // 2) * 84),
                                       window=btn, anchor="nw")
+            self.buttons.append(btn)
+
+    def set_buttons(self, state):
+        for b in self.buttons:
+            b.configure(state=state)
 
     def animate(self):
         self.canvas.itemconfig(self.bg_id, image=self.frames[self.idx])
@@ -158,10 +168,38 @@ class App(ctk.CTk):
         self.after(delay, self.animate)
 
     def open_tool(self, t):
-        if t.get("type") == "installer":
+        kind = t.get("type")
+        if kind == "installer":
             Installer(self)
+        elif kind == "report":
+            self.make_report()
         else:
             run(t)
+
+    def make_report(self):
+        self.title("Rodr1gg ToolsKit - generando informe...")
+        self.set_buttons("disabled")
+        result = {}
+
+        def work():
+            try:
+                result["path"] = generate_report()
+            except Exception as e:
+                result["error"] = str(e)
+
+        threading.Thread(target=work, daemon=True).start()
+        self.after(300, lambda: self.check_report(result))
+
+    def check_report(self, result):
+        if not result:
+            self.after(300, lambda: self.check_report(result))
+            return
+        self.title("Rodr1gg ToolsKit")
+        self.set_buttons("normal")
+        if "error" in result:
+            messagebox.showerror("Informe del equipo", result["error"])
+        else:
+            webbrowser.open(Path(result["path"]).as_uri())
 
 
 def main():
